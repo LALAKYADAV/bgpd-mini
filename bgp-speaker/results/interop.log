@@ -1,0 +1,28 @@
+== topology: bgpd-mini 10.0.0.1/30 (AS65001) <-veth-> gobgpd 10.0.0.2/30 (AS65002)
+== 1. session Established in 115 ms
+Peer        AS  Up/Down State       |#Received  Accepted
+10.0.0.1 65001 00:00:00 Establ      |        2         2
+== 2. GoBGP's view of the prefixes WE announced (adj-in from 10.0.0.1):
+   ID  Network              Next Hop             AS_PATH              Age        Attrs
+   0   198.51.100.0/24      10.0.0.1             65001                00:00:01   [{Origin: i}]
+   0   203.0.113.0/24       10.0.0.1             65001                00:00:01   [{Origin: i}]
+== 3. kernel routing table in OUR namespace (proto bgp = installed by bgpd-mini):
+10.200.0.0/16 via 10.0.0.2 dev veth-a 
+192.168.30.0/24 via 10.0.0.2 dev veth-a 
+== 4. GoBGP withdrew 192.168.30.0/24 -> removed from our kernel in 21 ms
+10.200.0.0/16 via 10.0.0.2 dev veth-a 
+== 5. GoBGP injects 100000 real prefixes (RIPE RIS rrc16, peer AS199524) and sends them to us
+==    GoBGP inject took 4235 ms; 99538 routes in our KERNEL after 4447 ms
+[stats] prefixes=99538 paths=99538 attr_sets=14318 heap=21.3MB rss=24.6MB fib_sent=99540 fib_acked=99385 ack_overflows=4 fib_err=0
+==    sample of kernel routes:
+1.0.64.0/18 via 10.0.0.2 dev veth-a 
+1.0.128.0/19 via 10.0.0.2 dev veth-a 
+1.0.128.0/18 via 10.0.0.2 dev veth-a 
+1.0.128.0/17 via 10.0.0.2 dev veth-a 
+1.0.144.0/20 via 10.0.0.2 dev veth-a 
+== 6. silent link failure: drop all packets on the link (no TCP FIN/RST reaches us)
+==    hold timer (9 s) detected the failure after 8205 ms
+==    all routes from the dead peer removed from the kernel (8837 ms after failure)
+[peer 10.0.0.2] closing: sent NOTIFICATION 4/0: hold timer expired
+[peer 10.0.0.2] removed 99538 routes learned from this peer
+== done. logs: results/interop.log, results/interop_speaker.log, results/interop.pcapng

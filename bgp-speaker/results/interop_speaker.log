@@ -1,0 +1,15 @@
+[peer 10.0.0.2] Idle -> Connect
+[peer 10.0.0.2] Connect -> OpenSent
+[peer 10.0.0.2] OPEN from AS65002 id 10.0.0.2, hold 9s, 4-byte AS yes
+[peer 10.0.0.2] OpenSent -> OpenConfirm
+[peer 10.0.0.2] OpenConfirm -> Established
+[peer 10.0.0.2] announced 2 prefix(es)
+[stats] prefixes=57855 paths=57855 attr_sets=9049 heap=16.5MB rss=19.8MB fib_sent=57857 fib_acked=57708 ack_overflows=2 fib_err=0
+[stats] prefixes=99538 paths=99538 attr_sets=14318 heap=21.3MB rss=24.6MB fib_sent=99540 fib_acked=99385 ack_overflows=4 fib_err=0
+[stats] prefixes=99538 paths=99538 attr_sets=14318 heap=21.3MB rss=24.6MB fib_sent=99540 fib_acked=99385 ack_overflows=4 fib_err=0
+[stats] prefixes=99538 paths=99538 attr_sets=14318 heap=21.3MB rss=24.6MB fib_sent=99540 fib_acked=99385 ack_overflows=4 fib_err=0
+[stats] prefixes=99538 paths=99538 attr_sets=14318 heap=21.3MB rss=24.6MB fib_sent=99540 fib_acked=99385 ack_overflows=4 fib_err=0
+[peer 10.0.0.2] closing: sent NOTIFICATION 4/0: hold timer expired
+[peer 10.0.0.2] removed 99538 routes learned from this peer
+[peer 10.0.0.2] Established -> Idle
+wrote 0 best paths to results/interop_rib.txt

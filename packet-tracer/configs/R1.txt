@@ -1,0 +1,28 @@
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.255
+interface GigabitEthernet0/0
+ description AS100-LAN
+ ip address 192.168.10.1 255.255.255.0
+ no shutdown
+interface GigabitEthernet0/1
+ description to-R2
+ ip address 10.0.12.1 255.255.255.252
+ no shutdown
+exit
+router ospf 1
+ router-id 1.1.1.1
+ network 192.168.10.0 0.0.0.255 area 0
+ network 10.0.12.0 0.0.0.3 area 0
+ network 1.1.1.1 0.0.0.0 area 0
+exit
+router bgp 100
+ bgp router-id 1.1.1.1
+ neighbor 10.0.12.2 remote-as 100
+ network 192.168.10.0 mask 255.255.255.0
+exit
+end
+write memory

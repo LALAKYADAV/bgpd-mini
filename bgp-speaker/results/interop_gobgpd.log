@@ -1,0 +1,12 @@
+time=2026-12-23T07:48:55.952+05:30 level=INFO msg="gobgpd started"
+time=2026-12-23T07:48:55.953+05:30 level=INFO msg="Finished reading the config file" File=/tmp/tmp.6Sc3VLLiFC/gobgp.toml
+time=2026-12-23T07:48:55.954+05:30 level=INFO msg="add peer" Topic=config Key=10.0.0.1
+time=2026-12-23T07:48:55.955+05:30 level=INFO msg="Add a peer configuration" Topic=Peer Key=10.0.0.1
+time=2026-12-23T07:48:55.955+05:30 level=INFO msg="starting outgoing connection manager" Topic=Peer Key=10.0.0.1
+time=2026-12-23T07:48:56.036+05:30 level=INFO msg="Peer Up" Topic=Peer Key=10.0.0.1
+time=2026-12-23T07:49:23.041+05:30 level=WARN msg="hold timer expired" Topic=Peer Key=10.0.0.1 State=BGP_FSM_ESTABLISHED
+time=2026-12-23T07:49:23.041+05:30 level=INFO msg="sent notification" Topic=Peer Key=10.0.0.1 State=BGP_FSM_ESTABLISHED Code=4 Subcode=0 Data=""
+time=2026-12-23T07:49:23.041+05:30 level=INFO msg="Peer Down" Topic=Peer Key=10.0.0.1 State=BGP_FSM_ESTABLISHED Reason=hold-timer-expired
+time=2026-12-23T07:49:23.756+05:30 level=INFO msg="stopping gobgpd server"
+time=2026-12-23T07:49:23.756+05:30 level=INFO msg="Delete a peer configuration" Topic=Peer Key=10.0.0.1
+time=2026-12-23T07:49:23.757+05:30 level=INFO msg="shutting down" Topic=BgpServer

@@ -1,0 +1,27 @@
+enable
+configure terminal
+hostname R3
+no ip domain-lookup
+interface Loopback0
+ ip address 3.3.3.3 255.255.255.255
+interface GigabitEthernet0/0
+ description to-R2-AS100
+ ip address 10.0.23.2 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/1
+ description to-R4-AS300
+ ip address 10.0.34.1 255.255.255.252
+ no shutdown
+interface GigabitEthernet0/2
+ description AS200-LAN
+ ip address 192.168.20.1 255.255.255.0
+ no shutdown
+exit
+router bgp 200
+ bgp router-id 3.3.3.3
+ neighbor 10.0.23.1 remote-as 100
+ neighbor 10.0.34.2 remote-as 300
+ network 192.168.20.0 mask 255.255.255.0
+exit
+end
+write memory

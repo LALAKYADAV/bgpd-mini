@@ -1,0 +1,7 @@
+build*/
+.tools/
+data/
+fuzz/corpus/
+fuzz/crashes/
+results/*.pcapng
+results/interop_rib.txt
